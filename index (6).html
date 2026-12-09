@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build Your Brand</title>
+<meta name="claude:search" content="A student project hub for building a made-up business website in Canva. Students pick a business idea, choose which website pages fit their business, design a brand kit with a logo icon and live website preview, learn which Canva tools to use, and check off steps across three class days. Muted steel blue and burnt orange style with clickable checklists and a progress bar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Fredoka:wght@600&family=Bebas+Neue&family=Playfair+Display:wght@700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+/* VOICE: hype coach for 8th graders — short, punchy, zero walls of text
+   IDEA: a startup launch kit; the page behaves like a founder's playbook
+   PICTURE: a live browser-window preview of THEIR brand, logo badge and pages
+   COLOUR and TYPE: muted steel blue field, soft burnt orange accent, deep slate; Rubik heavy
+   LAYOUT: hero + preview, idea board, page picker, brand kit, toolbox, missions, final check */
+:root{color-scheme:light dark;--bg:light-dark(#f7f8fa,#121a24);--card:light-dark(#ffffff,#1a2431);--ink:light-dark(#1f2a36,#eaf0f6);--soft:light-dark(#e9eff4,#18222e);--line:light-dark(#d6dfe7,#2c3a4a);--mute:light-dark(#566577,#a9b7c6);--blue:#3e6a8a;--orange:#d9894f;--sand:#f1dcc4;--deep:#1f2a36}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);margin:.5em 0 1.4em;max-width:60ch}
+button,input,select{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding:10px max(5vw,16px)}
+.top .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.top b{font-weight:800}.top b i{color:var(--orange);margin-right:6px}
+.nav{display:flex;gap:6px;flex-wrap:nowrap}
+.nav a{flex:none;color:#fff;text-decoration:none;padding:8px 12px;border-radius:99px;font-size:15px}
+.nav a:hover{background:#ffffff1f}
+.prog{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px}
+.bar{width:130px;height:10px;border-radius:99px;background:#ffffff2a;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--orange);transition:width .4s}
+@media(max-width:760px){.prog{margin-left:0;width:100%}.bar{flex:1}}
+</style>
+<header class="top"><div class="wrap">
+  <b><i class="fa-solid fa-rocket"></i>Build Your Brand</b>
+  <nav class="nav scroll"><a href="#ideas">Idea</a><a href="#pages">Pages</a><a href="#kit">Brand Kit</a><a href="#tools">Canva Tools</a><a href="#days">Missions</a><a href="#check">Submit</a></nav>
+  <div class="prog"><span id="pct">0% built</span><div class="bar"><i id="barfill"></i></div></div>
+</div></header>
+
+<style>
+.hero{background:var(--blue);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(44px,7vw,84px);font-weight:800;letter-spacing:-.02em}
+.hero p{font-size:19px;max-width:32ch;margin:.6em 0 1.2em}
+.steps{display:flex;flex-wrap:wrap;gap:8px}
+.steps span{background:#ffffff1f;padding:8px 14px;border-radius:99px;font-weight:500;font-size:15px}
+.steps span b{color:var(--sand)}
+.browser{background:#fff;color:#111;border-radius:16px;box-shadow:0 30px 60px -20px #0d1f2e99,0 0 0 6px #ffffff2a;overflow:hidden}
+.chrome{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#e8ecf0}
+.chrome i{width:11px;height:11px;border-radius:50%;background:#b8c2cc}
+.url{flex:1;margin-left:8px;background:#fff;border-radius:99px;padding:4px 12px;font-size:13px;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site{--c1:#3d5a80;--c2:#e0a458;--c3:#1f2a36}
+.snav{display:flex;gap:4px 14px;flex-wrap:wrap;justify-content:flex-end;align-items:center;padding:12px 18px;background:var(--c3);color:#fff;font-size:13px}
+.snav b{margin-right:auto;font-size:15px;display:flex;align-items:center;gap:8px}
+.snav b i{color:var(--c2)}
+.shero{background:var(--c1);color:#fff;padding:clamp(24px,4vw,44px) 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.shero h3{font-size:clamp(28px,4vw,44px);overflow-wrap:anywhere}
+.shero p{margin:.4em 0 1em;opacity:.92}
+.sbtn{display:inline-block;background:var(--c2);color:var(--c3);padding:8px 16px;border-radius:8px;font-weight:700;font-size:14px}
+.logo{width:clamp(70px,11vw,112px);aspect-ratio:1;border-radius:50%;background:var(--c2);color:var(--c3);display:grid;place-items:center;font-size:clamp(30px,5vw,50px);box-shadow:0 0 0 6px #ffffff40,inset 0 -8px 0 #00000018}
+.scards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:16px 18px 20px}
+.scards div{border-radius:10px;background:#f1f3f6;padding:10px;font-size:12px;font-weight:700;color:var(--c3)}
+.scards div::before{content:"";display:block;height:42px;border-radius:6px;background:var(--c2);margin-bottom:8px;opacity:.85}
+.scards div:nth-child(2)::before{background:var(--c1)}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band hero"><div class="wrap">
+  <div>
+    <h1>Invent a business. Build its website.</h1>
+    <p>You're the founder. In 3 days you'll design a working, clickable website in Canva.</p>
+    <div class="steps"><span><b>1</b> Pick an idea</span><span><b>2</b> Pick your pages</span><span><b>3</b> Brand it</span><span><b>4</b> Build &amp; test</span></div>
+  </div>
+  <div class="browser" aria-label="Live preview of your website">
+    <div class="chrome"><i></i><i></i><i></i><div class="url" id="purl">Preview: Your Brand</div></div>
+    <div class="site" id="site">
+      <div class="snav" id="pnav"></div>
+      <div class="shero"><div><h3 id="pname">Your Brand</h3><p id="pslogan">Your slogan goes here.</p><span class="sbtn">Let's go</span></div><div class="logo" id="plogo"></div></div>
+      <div class="scards"><div>Item 1</div><div>Item 2</div><div>Item 3</div></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.idea,.pg{text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px;transition:transform .15s,border-color .15s}
+.idea{min-height:116px}
+.idea:hover,.pg:hover{transform:translateY(-3px);border-color:var(--blue)}
+.ico{width:42px;height:42px;border-radius:12px;background:var(--soft);color:var(--blue);display:grid;place-items:center;font-size:19px;margin-bottom:4px}
+.idea b,.pg b{font-size:16px}.idea small,.pg small{color:var(--mute);font-size:14px}
+.idea[aria-pressed=true],.pg[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+[aria-pressed=true] small{color:#dbe6ef!important}
+[aria-pressed=true] .ico{background:#ffffff26;color:#fff}
+.idea.own{border-style:dashed}
+.spin{margin-top:16px;background:var(--orange);color:#1f2a36;border:0;border-radius:99px;padding:12px 22px;font-weight:700;min-height:44px}
+.spin i{margin-right:6px}
+.spinning{animation:pulse .12s 8}@keyframes pulse{50%{transform:scale(1.05)}}
+</style>
+<section class="band" id="ideas"><div class="wrap">
+  <h2>Step 1 · Pick ONE idea</h2>
+  <p class="lead">Pick something you actually care about. Tap a card to claim it. Can't decide? Spin.</p>
+  <div class="ideas" id="ideagrid"></div>
+  <button class="spin" id="spin"><i class="fa-solid fa-dice"></i>Spin for an idea</button>
+</div></section>
+
+<style>
+.pgband{background:var(--soft)}
+.fixed{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.fixed div{background:var(--deep);color:#fff;border-radius:14px;padding:12px 16px;font-weight:700;display:flex;gap:10px;align-items:center}
+.fixed i{color:var(--orange)}
+.fixed small{display:block;font-weight:400;color:#c3cfdb;font-size:14px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.pg{position:relative;min-height:116px}
+.pg .fit{position:absolute;top:10px;right:10px;background:var(--orange);color:#1f2a36;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px}
+.pgnote{font-weight:700;margin:14px 0 0}
+</style>
+<section class="band pgband" id="pages"><div class="wrap">
+  <h2>Step 2 · Pick your pages</h2>
+  <p class="lead">Every website gets 4 pages. Two are the same for everyone. You pick the other two to fit YOUR business.</p>
+  <div class="fixed"><div><i class="fa-solid fa-house"></i><span>Home<small>Everyone</small></span></div><div><i class="fa-solid fa-users"></i><span>Meet the Team<small>Everyone</small></span></div></div>
+  <div class="pgrid" id="pggrid"></div>
+  <p class="pgnote" id="pgnote" aria-live="polite"></p>
+</div></section>
+
+<style>
+.kit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.field{margin-bottom:18px}
+.field>label,.field>.lbl{display:block;font-weight:700;margin-bottom:6px}
+.field input[type=text],.field select{width:100%;font-size:16px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
+.colors{display:flex;gap:14px;flex-wrap:wrap}
+.colors label{font-weight:500;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.colors input{width:72px;height:56px;border:0;border-radius:12px;padding:0;background:none;cursor:pointer}
+.combos{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.combos button{display:flex;border:2px solid var(--line);border-radius:99px;overflow:hidden;padding:0;height:34px;background:none}
+.combos span{width:26px}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px}
+.icons button{height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:19px}
+.icons button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.card{background:var(--soft);border-radius:18px;padding:20px;align-self:start}
+.card h3{font-size:22px;margin-bottom:10px}
+.card ol{margin:0;padding-left:1.2em}.card li{margin-bottom:8px}
+.copy{margin-top:8px;background:var(--blue);color:#fff;border:0;border-radius:99px;padding:10px 18px;min-height:44px;font-weight:700}
+.copy i{margin-right:6px}
+@media(max-width:800px){.kit{grid-template-columns:1fr}}
+</style>
+<section class="band" id="kit"><div class="wrap">
+  <h2>Step 3 · Make your brand kit</h2>
+  <p class="lead">Fill this in and watch your site preview at the top change. You'll use these exact choices in Canva.</p>
+  <div class="kit">
+    <div>
+      <div class="field"><label for="bname">Business name</label><input type="text" id="bname" maxlength="28" placeholder="Turbo Tacos"></div>
+      <div class="field"><label for="bslogan">Slogan (under 8 words)</label><input type="text" id="bslogan" maxlength="60" placeholder="Fast food. Faster flavor."></div>
+      <div class="field"><span class="lbl">3 brand colors</span>
+        <div class="colors"><label>Main<input type="color" id="c1"></label><label>Pop<input type="color" id="c2"></label><label>Dark<input type="color" id="c3"></label></div>
+        <div class="combos" id="combos" aria-label="Color combo starters"></div></div>
+      <div class="field"><label for="font">Font vibe</label>
+        <select id="font"><option value="Rubik">Bold &amp; strong</option><option value="Fredoka">Fun &amp; friendly</option><option value="Bebas Neue">Sporty &amp; loud</option><option value="Playfair Display">Fancy &amp; classy</option><option value="Space Grotesk">Techy &amp; clean</option></select></div>
+      <div class="field"><span class="lbl">Logo icon</span><div class="icons" id="icons"></div></div>
+    </div>
+    <div class="card">
+      <h3>Copy it into Canva</h3>
+      <ol>
+        <li>Write your <b>name, slogan and colors</b> on paper too.</li>
+        <li>In Canva, click a color box → <b>+</b> → paste the code (like <code id="hexes">#3d5a80</code>).</li>
+        <li>Search Canva fonts for one that matches your <b>vibe</b>.</li>
+        <li>For your logo, search <b>Elements</b> for your icon (like “rocket icon”) and put it in a circle.</li>
+      </ol>
+      <button class="copy" id="copykit"><i class="fa-regular fa-copy"></i>Copy my brand kit</button>
+      <p id="copied" class="lead" style="margin:.6em 0 0" aria-live="polite"></p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.tlband{background:var(--soft)}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tool{border-radius:18px;padding:18px;border:2px solid var(--line);background:var(--card);display:flex;flex-direction:column;gap:6px}
+.tool .ico{margin-bottom:2px}
+.tool h3{font-size:19px}
+.tool p{margin:0;color:var(--mute);font-size:15px}
+.how{margin-top:auto;padding-top:8px;font-size:14px;font-weight:500}
+.how code{background:var(--soft);padding:2px 6px;border-radius:6px;font-family:inherit}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px}
+.must .tag{background:var(--blue);color:#fff}
+.bonus .tag{background:var(--orange);color:#1f2a36}
+.bonus .ico{color:var(--orange)}
+.bonus{border-style:dashed}
+.know{margin-top:16px;background:var(--deep);color:#fff;border-radius:18px;padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.know .ico{background:#ffffff1f;color:var(--orange);width:56px;height:56px;font-size:24px}
+.know h3{font-size:20px;margin-bottom:4px}
+.know p{margin:0;color:#c3cfdb}
+.know code{background:#ffffff1f;padding:2px 6px;border-radius:6px;font-family:inherit;color:#fff}
+.know strong{color:var(--sand)}
+</style>
+<section class="band tlband" id="tools"><div class="wrap">
+  <h2>Your Canva toolbox</h2>
+  <p class="lead">Real web designers use these. <b>Must-use</b> tools are required. <b>Level-up</b> tools earn bonus style points. Try at least 2.</p>
+  <div class="tools" id="toolgrid"></div>
+  <div class="know"><span class="ico"><i class="fa-solid fa-globe"></i></span><div>
+    <h3>Know how to publish (but don't click it!)</h3>
+    <p>Publishing puts a site on the real internet. Here's how it works: <code>Share</code> → <code>Publish website</code> → pick a web address → <code>Publish</code>. <strong>For this project, stop before the last click.</strong> You'll share your Canva link with me instead.</p>
+  </div></div>
+</div></section>
+
+<style>
+.daysband{background:var(--deep);color:#fff}
+.daysband .lead{color:#c3cfdb}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tabs button{border:2px solid #ffffff40;background:none;color:#fff;border-radius:99px;padding:10px 20px;font-weight:700;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--orange);color:#1f2a36;border-color:var(--orange)}
+.day{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+.mission{background:#ffffff0f;border-radius:20px;padding:22px}
+.mission h3{font-size:clamp(24px,3vw,32px);margin-bottom:4px}
+.goal{color:var(--sand);font-weight:700;margin:0 0 14px}
+.page-h{font-weight:800;margin:16px 0 6px;font-size:17px;display:flex;gap:8px;align-items:center}
+.page-h i{color:var(--orange)}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid #ffffff1a;cursor:pointer}
+.chk input{appearance:none;flex:none;width:26px;height:26px;border-radius:8px;border:2px solid #ffffff80;margin:0;display:grid;place-items:center;cursor:pointer}
+.chk input:checked{background:var(--orange);border-color:var(--orange)}
+.chk input:checked::after{content:"✓";color:#1f2a36;font-weight:800}
+.chk input:checked+span{opacity:.6;text-decoration:line-through}
+.empty{background:#ffffff14;border-radius:12px;padding:14px;margin-top:8px}
+.empty a{color:var(--sand)}
+.side{display:flex;flex-direction:column;gap:14px}
+.tip{background:var(--blue);border-radius:18px;padding:18px}
+.tip b{display:flex;gap:8px;align-items:center;font-size:18px;margin-bottom:4px}
+.tip b i{color:var(--sand)}
+.wire{background:#fff;border-radius:18px;padding:16px;color:#1f2a36}
+.wire b{display:block;margin-bottom:10px}
+.wire svg{width:100%;height:auto;display:block}
+@media(max-width:800px){.day{grid-template-columns:1fr}}
+</style>
+<section class="band daysband" id="days"><div class="wrap">
+  <h2>Missions</h2>
+  <p class="lead">One mission per day. Check boxes as you go and your progress bar fills up.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="daypanel"></div>
+</div></section>
+
+<style>
+.final{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.final .card{align-self:stretch;background:var(--card);border:2px solid var(--line)}
+.final .card .chk{border-top-color:var(--line)}
+.final .card .chk input{border-color:var(--mute)}
+.final .card .chk input:checked{background:var(--blue);border-color:var(--blue)}
+.final .card .chk input:checked::after{color:#fff}
+.safe{background:var(--sand);color:#1f2a36;border-radius:18px;padding:20px}
+.safe h3{font-size:22px;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.safe ul{margin:0;padding-left:1.2em}.safe li{margin-bottom:6px}
+.launch{text-align:center;padding:30px 0 0;font-size:20px;font-weight:700}
+.reset{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:14px;margin-top:10px;min-height:44px}
+@media(max-width:800px){.final{grid-template-columns:1fr}}
+</style>
+<section class="band" id="check"><div class="wrap">
+  <h2>Before you hit submit</h2>
+  <p class="lead">Every box checked = ready to turn in.</p>
+  <div class="final">
+    <div class="card" id="finalchecks"></div>
+    <div class="safe">
+      <h3><i class="fa-solid fa-lock"></i>Stay safe online</h3>
+      <ul>
+        <li>Made-up team names only. <b>No real last names.</b></li>
+        <li>No school name, real address or phone number.</li>
+        <li>No photos of real faces. Use icons, cartoons or products.</li>
+        <li>Don't click Publish. Share your Canva link instead.</li>
+        <li>Your own idea? Ask me first.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="launch" id="launchmsg">Keep going, founder.</p>
+  <div style="text-align:center"><button class="reset" id="reset">Start over (clear my checks)</button></div>
+</div></section>
+
+<script>
+{
+const fa=(n,c="fa-solid")=>`<i class="${c} fa-${n}" aria-hidden="true"></i>`;
+const PAGES={
+shop:["bag-shopping","Shop","Products you sell",["Show 3 products.","Each gets a name, picture, price and 1 sentence.","Add a “Buy” button."]],
+menu:["utensils","Menu","Food and drinks",["Make 2 sections (like Mains + Drinks).","At least 6 items with prices.","Add 1 picture of a star dish."]],
+services:["toolbox","Services","Jobs you do for people",["Show 3 services.","Each says what you do, how long it takes and the price.","Add an icon for each."]],
+games:["gamepad","Our Games","Games you made",["Show 3 games.","Each gets a title, cover picture, type (racing, puzzle…) and 1 sentence.","Add a “Play now” button."]],
+events:["calendar-days","Events","Shows, tours, tournaments",["List 3 upcoming events.","Each has a date, a made-up place and what happens.","Add a “Get tickets” button."]],
+rides:["bolt","Rides","Rides and attractions",["Show 3 rides or attractions.","Each gets a name, picture and thrill level (1–5).","Add a height or age rule for one."]],
+trips:["map-location-dot","Trips","Places you send people",["Show 3 trips.","Each has a place, 2 things to do and a price.","Add a picture of each place."]],
+gallery:["images","Gallery","Your best work",["Show at least 6 pictures.","Give each a short caption.","Use a grid or frames so it looks neat."]],
+how:["gears","How It Works","Behind the scenes",["Show 3–4 steps, in order.","Label each step: done by a person or a machine?","Add a picture or icon for each step."]],
+tickets:["ticket","Tickets / Book","Prices and plans",["Show 3 choices (Basic, Plus, VIP).","Each has a price and what you get.","Add a “Book now” button."]],
+faq:["circle-question","FAQ","Questions customers ask",["Write 4 questions and answers.","Add a made-up email (like hello@yourbrand.com).","Add an icon for each question."]]};
+const IDEAS=[["lightbulb","Invent a product","Gadgets, building things",["shop","how"],"lightbulb"],["futbol","Sports brand","Gear, cleats, an app",["shop","how"],"futbol"],["palette","Art studio","Stickers, prints, custom shoes",["gallery","shop"],"palette"],["gamepad","Video game studio","Gaming",["games","how"],"gamepad"],["trophy","Esports tournament","Competitive gaming",["events","tickets"],"trophy"],["guitar","Band or music label","Music",["events","gallery"],"guitar"],["burger","Restaurant / food truck","Food, cooking",["menu","how"],"burger"],["paw","Pet business","Animals",["services","tickets"],"paw"],["shirt","Fashion line","Clothes, style",["shop","gallery"],"shirt"],["ticket","Theme park","Big, wild ideas",["rides","tickets"],"rocket"],["screwdriver-wrench","Repair / custom shop","Bikes, PCs, skate",["services","how"],"screwdriver-wrench"],["plane","Travel agency","Travel, adventure",["trips","tickets"],"plane"],["star","Your own idea","Ask me first!",[],"star"]];
+const ICONS=["rocket","bolt","fire","star","crown","gem","lightbulb","futbol","basketball","trophy","gamepad","headset","dragon","ghost","robot","palette","paintbrush","guitar","music","headphones","burger","pizza-slice","ice-cream","mug-hot","paw","dog","cat","fish","shirt","screwdriver-wrench","bicycle","plane","earth-americas","mountain-sun","leaf","camera"];
+const COMBOS=[["#3d5a80","#e0a458","#1f2a36"],["#2f5d7c","#d98c4a","#20262e"],["#4a6fa5","#e9c46a","#1d2433"],["#264653","#f4a261","#1b1f24"],["#5b7c99","#c9b27c","#2b2d42"],["#3f6e5b","#e6b566","#1f2a24"]];
+const TOOLS=[
+["must","palette","Brand colors","Use your 3 colors everywhere so it looks like one brand.","Click any color box → <code>+</code> → paste your color code."],
+["must","shapes","Elements","Free icons, shapes, stickers and photos.","Left side → <code>Elements</code> → search “taco”, “gear”, “arrow”…"],
+["must","font","Text styles","One font for titles, one for regular text. That's it.","Click text → font name at top → pick yours."],
+["must","file-circle-plus","Add page","Each page becomes a section of your website.","Bottom of your design → <code>+ Add page</code>."],
+["must","link","Link buttons","Make menu buttons jump to the right page.","Click a button → <code>⋯</code> → <code>Link</code> → choose a page."],
+["must","eye","Preview","See your site like a visitor and test every button.","Top right → <code>Preview</code>."],
+["bonus","wand-magic-sparkles","Animate","Make your title slide or pop in.","Click text → <code>Animate</code> → try “Rise” or “Pop”."],
+["bonus","scissors","Background remover","Cut out a picture so it floats on your colors.","Click a photo → <code>Edit</code> → <code>BG Remover</code>."],
+["bonus","shirt","Mockups","Put your logo on a shirt, mug, phone or sign.","<code>Apps</code> → search <code>Mockups</code>."],
+["bonus","table-cells-large","Frames &amp; grids","Drop photos into neat shapes and boxes.","<code>Elements</code> → scroll to <code>Frames</code> or <code>Grids</code>."],
+["bonus","qrcode","QR code","A code that opens a link when scanned.","<code>Apps</code> → <code>QR Code</code>."],
+["bonus","pen-nib","Draw","Sketch your own logo or doodles.","<code>Apps</code> → <code>Draw</code>."]];
+const FINAL=["4 pages: Home, my 2 pages, Meet the Team","No leftover template words (no “Lorem ipsum”!)","Same 3 colors and 2 fonts on every page","Used all 6 must-use tools","Tried at least 2 level-up tools","Every menu button works in Preview","Canva link posted in Google Classroom"];
+const W={
+home:'<svg viewBox="0 0 240 130"><rect width="240" height="130" rx="10" fill="#e9eff4"/><rect width="240" height="18" rx="6" fill="#1f2a36"/><rect x="12" y="34" width="120" height="16" rx="4" fill="#3e6a8a"/><rect x="12" y="56" width="90" height="8" rx="4" fill="#8a9aab"/><rect x="12" y="72" width="110" height="6" rx="3" fill="#c5d0da"/><rect x="12" y="82" width="100" height="6" rx="3" fill="#c5d0da"/><rect x="12" y="98" width="50" height="16" rx="6" fill="#d9894f"/><circle cx="185" cy="72" r="34" fill="#d9894f"/></svg>',
+mid:'<svg viewBox="0 0 240 130"><rect width="240" height="130" rx="10" fill="#e9eff4"/><rect width="240" height="18" rx="6" fill="#1f2a36"/><rect x="12" y="28" width="80" height="10" rx="4" fill="#3e6a8a"/><g fill="#fff"><rect x="12" y="46" width="66" height="72" rx="8"/><rect x="87" y="46" width="66" height="72" rx="8"/><rect x="162" y="46" width="66" height="72" rx="8"/></g><g fill="#d9894f"><rect x="18" y="52" width="54" height="36" rx="5"/><rect x="93" y="52" width="54" height="36" rx="5"/><rect x="168" y="52" width="54" height="36" rx="5"/></g><g fill="#8a9aab"><rect x="18" y="94" width="40" height="6" rx="3"/><rect x="93" y="94" width="40" height="6" rx="3"/><rect x="168" y="94" width="40" height="6" rx="3"/></g></svg>',
+team:'<svg viewBox="0 0 240 130"><rect width="240" height="130" rx="10" fill="#e9eff4"/><rect width="240" height="18" rx="6" fill="#1f2a36"/><rect x="12" y="28" width="80" height="10" rx="4" fill="#3e6a8a"/><rect x="12" y="46" width="216" height="6" rx="3" fill="#c5d0da"/><rect x="12" y="56" width="180" height="6" rx="3" fill="#c5d0da"/><g fill="#d9894f"><circle cx="45" cy="92" r="16"/><circle cx="120" cy="92" r="16"/><circle cx="195" cy="92" r="16"/></g><g fill="#8a9aab"><rect x="27" y="114" width="36" height="6" rx="3"/><rect x="102" y="114" width="36" height="6" rx="3"/><rect x="177" y="114" width="36" height="6" rx="3"/></g></svg>'};
+
+let S={idea:-1,pages:[],name:"",slogan:"",c1:"#3d5a80",c2:"#e0a458",c3:"#1f2a36",font:"Rubik",icon:"rocket",checks:{},day:0};
+try{const s=JSON.parse(localStorage.getItem("byb3")||"null");if(s)S=Object.assign(S,s)}catch(e){}
+S.pages=(S.pages||[]).filter(p=>PAGES[p]).slice(0,2);if(!ICONS.includes(S.icon))S.icon="rocket";
+const save=()=>{try{localStorage.setItem("byb3",JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+
+const DAYS=()=>[
+{t:"Day 1",h:"Plan + Home page",g:"Goal: your site has a name, a look and a front door.",w:["home","Home page layout"],
+ tip:["stopwatch","Template trap","Don't spend 20 minutes picking a template. You'll change everything anyway."],
+ items:[["","Pick your idea and your 2 pages (Steps 1–2)."],["","Fill in your brand kit (Step 3)."],["","Canva → search <b>Website</b> → pick a template. Max 10 minutes!"],["house|Home",""],["","Business name and logo, big and bold."],["","Your slogan."],["","2–3 welcome sentences."],["","1 picture or icon."],["","Swap ALL colors to your brand colors."]]},
+{t:"Day 2",h:"Your 2 pages",g:"Goal: show people what your business is all about.",w:["mid","Most pages look like this"],
+ tip:["ruler-combined","Line it up","Use 3 boxes in a row, same size. Canva shows guide lines when things line up."],
+ items:S.pages.length?S.pages.flatMap(p=>[[PAGES[p][0]+"|"+PAGES[p][1],""],...PAGES[p][3].map((x,j)=>["",x,p+j])]):null},
+{t:"Day 3",h:"Meet the Team + Test",g:"Goal: tell your story, test it, turn it in.",w:["team","Meet the Team layout"],
+ tip:["flask","Test like a customer","Open Preview and click EVERYTHING. Broken button = fix it before you submit."],
+ items:[["users|Meet the Team",""],["","How your business started (2–3 sentences)."],["","3 team members: made-up names, jobs and a fun fact."],["","Use icons or cartoon avatars, not real faces."],["handshake|Partner check",""],["","Trade screens. Say 1 thing you love + 1 thing to fix."],["","Fix yours."],["paper-plane|Test + turn in",""],["","Link every menu button to its page."],["","Click Preview and test every button."],["","Find Publish website, but DON'T click Publish."],["","Share → set to “Can view” → Copy link."],["","Paste your link in Google Classroom."]]}];
+
+const iconBox=n=>`<span class="ico">${fa(n)}</span>`;
+const drawIdeas=()=>{$("ideagrid").innerHTML=IDEAS.map((d,i)=>`<button class="idea${i==12?" own":""}" data-i="${i}" aria-pressed="${S.idea==i}">${iconBox(d[0])}<b>${d[1]}</b><small>${d[2]}</small></button>`).join("")};
+const pickIdea=i=>{S.idea=i;if(i<12){S.pages=IDEAS[i][3].slice();S.icon=IDEAS[i][4]}save();drawAll()};
+$("ideagrid").addEventListener("click",e=>{const b=e.target.closest(".idea");if(b)pickIdea(+b.dataset.i)});
+$("spin").addEventListener("click",()=>{const b=$("spin");b.classList.add("spinning");let n=0;const iv=setInterval(()=>{S.idea=Math.floor(Math.random()*12);drawIdeas();if(++n>9){clearInterval(iv);b.classList.remove("spinning");pickIdea(S.idea)}},90)});
+
+const drawPages=()=>{const fit=S.idea>=0?IDEAS[S.idea][3]:[];
+  $("pggrid").innerHTML=Object.entries(PAGES).map(([k,p])=>`<button class="pg" data-p="${k}" aria-pressed="${S.pages.includes(k)}">${fit.includes(k)?'<span class="fit">Good fit</span>':""}${iconBox(p[0])}<b>${p[1]}</b><small>${p[2]}</small></button>`).join("");
+  $("pgnote").textContent=S.pages.length===2?`Your site: Home · ${PAGES[S.pages[0]][1]} · ${PAGES[S.pages[1]][1]} · Meet the Team`:`Pick ${2-S.pages.length} more page${S.pages.length===1?"":"s"}.`+(fit.length?" Orange tags = good fit for your idea.":"")};
+$("pggrid").addEventListener("click",e=>{const b=e.target.closest(".pg");if(!b)return;const k=b.dataset.p;
+  if(S.pages.includes(k))S.pages=S.pages.filter(x=>x!==k);else{S.pages.push(k);if(S.pages.length>2)S.pages.shift()}save();drawPages();drawDay();preview();progress()});
+
+const drawIcons=()=>{$("icons").innerHTML=ICONS.map(n=>`<button data-n="${n}" aria-pressed="${S.icon==n}" aria-label="${n.replace(/-/g," ")} icon">${fa(n)}</button>`).join("")};
+$("icons").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.icon=b.dataset.n;save();drawIcons();preview()});
+$("combos").innerHTML=COMBOS.map((c,i)=>`<button data-c="${i}" aria-label="Color combo ${i+1}">${c.map(x=>`<span style="background:${x}"></span>`).join("")}</button>`).join("");
+$("combos").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=COMBOS[+b.dataset.c];S.c1=c[0];S.c2=c[1];S.c3=c[2];["c1","c2","c3"].forEach(k=>$(k).value=S[k]);save();preview()});
+
+const preview=()=>{const n=S.name.trim()||"Your Brand",sl=S.slogan.trim()||"Your slogan goes here.";
+  const nav=$("pnav");nav.innerHTML="";const nb=document.createElement("b");nb.innerHTML=fa(S.icon);const nt=document.createElement("span");nt.textContent=n;nb.appendChild(nt);nb.style.fontFamily=`"${S.font}",Rubik,sans-serif`;nav.appendChild(nb);
+  ["Home",...S.pages.map(p=>PAGES[p][1]),"Team"].forEach(x=>{const s=document.createElement("span");s.textContent=x;nav.appendChild(s)});
+  $("pname").textContent=n;$("pslogan").textContent=sl;$("plogo").innerHTML=fa(S.icon);$("pname").style.fontFamily=`"${S.font}",Rubik,sans-serif`;
+  $("purl").textContent="Preview: "+n;
+  const site=$("site");["c1","c2","c3"].forEach(c=>site.style.setProperty("--"+c,S[c]));$("hexes").textContent=S.c1};
+["bname","bslogan","c1","c2","c3","font"].forEach(id=>{const key={bname:"name",bslogan:"slogan"}[id]||id;const el=$(id);el.value=S[key];el.addEventListener("input",()=>{S[key]=el.value;save();preview()})});
+$("copykit").addEventListener("click",async()=>{
+  const idea=S.idea>=0?IDEAS[S.idea][1]:"(not picked yet)";
+  const pages=["Home",...S.pages.map(p=>PAGES[p][1]),"Meet the Team"].join(", ");
+  const txt=`MY BRAND KIT\nIdea: ${idea}\nPages: ${pages}\nName: ${S.name||"?"}\nSlogan: ${S.slogan||"?"}\nColors: Main ${S.c1} | Pop ${S.c2} | Dark ${S.c3}\nFont vibe: ${$("font").selectedOptions[0].textContent}\nLogo icon: ${S.icon.replace(/-/g," ")}`;
+  try{await navigator.clipboard.writeText(txt);$("copied").textContent="Copied! Paste it in a Google Doc or Classroom comment."}catch(e){$("copied").textContent="Copy didn't work here. Write your kit on paper instead."}});
+
+$("toolgrid").innerHTML=TOOLS.map(t=>`<div class="tool ${t[0]}"><span class="tag">${t[0]=="must"?"Must-use":"Level up"}</span>${iconBox(t[1])}<h3>${t[2]}</h3><p>${t[3]}</p><div class="how">${t[4]}</div></div>`).join("");
+
+const chk=(id,label)=>`<label class="chk"><input type="checkbox" data-k="${id}" ${S.checks[id]?"checked":""}><span>${label}</span></label>`;
+const head=h=>{const [ic,t]=h.split("|");return `<div class="page-h">${fa(ic)}${t}</div>`};
+const drawTabs=()=>{$("tabs").innerHTML=DAYS().map((d,i)=>`<button role="tab" data-d="${i}" aria-selected="${S.day==i}">${d.t}</button>`).join("")};
+const drawDay=()=>{const d=DAYS()[S.day];
+  const body=d.items?d.items.map((it,j)=>it[0]?head(it[0]):chk(it[2]?`p-${it[2]}`:`d${S.day}-${j}`,it[1])).join(""):`<div class="empty">Pick your 2 pages first. <a href="#pages">Go to Step 2 ↑</a></div>`;
+  $("daypanel").innerHTML=`<div class="day"><div class="mission"><h3>${d.h}</h3><p class="goal">${d.g}</p>${body}</div><div class="side"><div class="tip"><b>${fa(d.tip[0])}${d.tip[1]}</b>${d.tip[2]}</div><div class="wire"><b>${d.w[1]}</b>${W[d.w[0]]}</div></div></div>`};
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.day=+b.dataset.d;save();drawTabs();drawDay()});
+const drawFinal=()=>{$("finalchecks").innerHTML=FINAL.map((f,i)=>chk(`f${i}`,f)).join("")};
+
+const keys=()=>{const k=[];DAYS().forEach((d,i)=>{if(!d.items){for(let x=0;x<6;x++)k.push("p-none-"+x);return}d.items.forEach((it,j)=>{if(!it[0])k.push(it[2]?`p-${it[2]}`:`d${i}-${j}`)})});FINAL.forEach((f,i)=>k.push(`f${i}`));return k};
+const progress=()=>{const k=keys(),done=k.filter(x=>S.checks[x]).length,p=Math.round(done/k.length*100);
+  $("pct").textContent=p+"% built";$("barfill").style.width=p+"%";
+  $("launchmsg").textContent=p===100?"Site complete! You're officially a founder.":p>=50?"Halfway there. Keep building.":"Keep going, founder."};
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;S.checks[k]=e.target.checked;save();progress()});
+$("reset").addEventListener("click",()=>{S.checks={};save();drawDay();drawFinal();progress()});
+
+const drawAll=()=>{drawIdeas();drawPages();drawIcons();drawTabs();drawDay();preview();progress()};
+drawFinal();drawAll();
+}
+</script>
+</body>
+</html>
